@@ -1,0 +1,301 @@
+/* ==========================================================================
+   YAT SmartFarm Dashboard - Responsive Breakpoints (responsive.css)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ULTRA-WIDE SCREENS (>1600px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+  /* Center the inner dashboard area for an elegant commercial screen appearance */
+  .main-content {
+    padding: 40px;
+  }
+  
+  .dashboard-container {
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. DESKTOP SCREENS (>1200px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1200px) {
+  .stat-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .control-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. LAPTOP SCREENS (992px to 1200px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) and (min-width: 992px) {
+  .stat-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  
+  .control-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. TABLET SCREENS (768px to 992px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+  :root {
+    --sidebar-width: var(--sidebar-collapsed-width);
+  }
+  
+  /* Sidebar collapses to icon only */
+  .sidebar {
+    width: var(--sidebar-collapsed-width);
+  }
+  
+  /* Centering icons in collapsed state and hiding text labels */
+  .sidebar .sidebar-nav {
+    padding: 20px 8px;
+    align-items: center;
+  }
+  
+  .sidebar .nav-item {
+    justify-content: center;
+    padding: 14px 0;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-button);
+    gap: 0;
+    border-left: none; /* remove left border */
+  }
+  
+  .sidebar .nav-item span,
+  .sidebar .sidebar-footer .version,
+  .sidebar .logout-btn span {
+    display: none; /* Hide labels */
+  }
+  
+  /* Collapsed indicator style */
+  .sidebar .nav-item.active {
+    background: var(--primary-tint);
+    border-bottom: 2px solid var(--primary);
+  }
+  
+  /* Centering and sizing the collapsed logout button */
+  .sidebar .logout-btn {
+    padding: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin: 0 auto;
+  }
+  
+  /* Adjust main container spacing */
+  .main-content {
+    margin-left: var(--sidebar-collapsed-width);
+    padding: 24px;
+  }
+  
+  /* Grid conversions for tablet sizes */
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .control-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .chart-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. MOBILE SCREENS (<768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  /* Reset layout variables */
+  :root {
+    --sidebar-width: 260px; /* Full slide drawer width */
+  }
+  
+  /* Navbar and Logo Adjustments */
+  .navbar {
+    padding: 0 16px;
+  }
+  
+  .nav-logo span {
+    font-size: 16px;
+  }
+  
+  .sidebar-toggle {
+    display: flex; /* Always visible on mobile */
+  }
+  
+  /* Hide sidebar drawer completely offscreen */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: calc(-1 * var(--sidebar-width));
+    width: var(--sidebar-width);
+    height: 100vh;
+    z-index: 2000; /* Bring on top of everything, including navbar */
+    box-shadow: var(--shadow-lg);
+    background: var(--card-bg-solid);
+    transition: transform var(--transition-normal);
+  }
+  
+  /* Toggle drawer class */
+  .sidebar.open {
+    transform: translateX(var(--sidebar-width));
+  }
+  
+  /* Restore layout styling for elements inside open drawer */
+  .sidebar .sidebar-nav {
+    padding: 24px 16px;
+    align-items: stretch;
+  }
+  
+  .sidebar .nav-item {
+    justify-content: flex-start;
+    padding: 14px 20px;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-button);
+    gap: 16px;
+    border-left: 4px solid transparent;
+  }
+  
+  .sidebar .nav-item span,
+  .sidebar .sidebar-footer .version,
+  .sidebar .logout-btn span {
+    display: block !important;
+  }
+  
+  .sidebar .logout-btn {
+    padding: 12px;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-button);
+    margin: 0;
+  }
+  
+  .sidebar .nav-item.active {
+    border-left-color: var(--primary);
+    background: var(--primary-tint);
+    border-bottom: none;
+  }
+  
+  /* Mobile Drawer Overlay styles */
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 1999;
+    display: none;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+  }
+  
+  .sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+  }
+
+  /* Reset main content margins & paddings */
+  .main-content {
+    margin-left: 0 !important;
+    padding: 16px;
+    width: 100%;
+  }
+  
+  /* Stat Card & Control Grids -> 1 Column Stack */
+  .stat-grid,
+  .control-grid,
+  .settings-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  /* Reduce Card Inner Spacings */
+  .stat-card,
+  .control-card,
+  .chart-card,
+  .table-container,
+  .settings-card,
+  .weather-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  
+  /* Font & Media sizing reductions */
+  .stat-value {
+    font-size: 24px;
+  }
+  
+  .chart-canvas-wrapper {
+    height: 200px; /* Reduced chart heights on mobile */
+  }
+  
+  .weather-temp {
+    font-size: 38px;
+  }
+  
+  .weather-icon {
+    font-size: 48px;
+  }
+  
+  /* Form Inputs and Timers */
+  .timer-inputs {
+    flex-direction: column;
+  }
+  
+  .mode-selector {
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  /* Responsive Tables with clean Horizontal Scroll */
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .custom-table th, 
+  .custom-table td {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+  
+  /* Toast Notification size adjustment */
+  .toast-container {
+    right: 16px;
+    left: 16px;
+    top: 16px;
+    width: auto;
+    max-width: none;
+  }
+  
+  /* Hide user details inside navbar except avatar on tiny screens */
+  .navbar .user-info {
+    display: none;
+  }
+  
+  .navbar .user-avatar {
+    margin-right: 0;
+  }
+}

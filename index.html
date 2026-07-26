@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YAT SmartFarm — Smart Agriculture Dashboard</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Animate.css -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link href="/css/style.css" rel="stylesheet">
+  <link href="/css/dark.css" rel="stylesheet">
+  <link href="/css/responsive.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ==================== LOADING OVERLAY ==================== -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-spinner">
+      <div class="spinner-ring"></div>
+      <div class="spinner-ring"></div>
+      <div class="spinner-text">YAT SmartFarm</div>
+    </div>
+  </div>
+
+  <!-- ==================== SIDEBAR OVERLAY (mobile) ==================== -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <button id="sidebar-toggle" class="icon-btn" aria-label="Toggle sidebar">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="logo">
+        <i class="fas fa-leaf"></i>
+        <span>YAT SmartFarm</span>
+      </div>
+    </div>
+    <div class="navbar-right">
+      <div class="online-indicator">
+        <span id="online-dot" class="status-dot"></span>
+        <span id="online-text" class="status-text">Connecting...</span>
+      </div>
+      <span id="realtime-clock" class="nav-clock"></span>
+      <button id="dark-toggle" class="icon-btn" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+      </button>
+      <button class="icon-btn notification-btn" aria-label="Notifications">
+        <i class="fas fa-bell"></i>
+        <span id="notif-badge" class="notif-badge" style="display:none">0</span>
+      </button>
+      <div class="user-profile dropdown">
+        <div class="avatar" data-bs-toggle="dropdown">
+          <i class="fas fa-user"></i>
+        </div>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><span class="dropdown-item-text"><strong>Admin</strong></span></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="#" data-page="settings"><i class="fas fa-cog"></i> Settings</a></li>
+          <li><a class="dropdown-item" href="#" data-page="admin"><i class="fas fa-shield"></i> Admin Panel</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-sign-out"></i> Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside id="sidebar" class="sidebar">
+    <nav class="sidebar-nav">
+      <a href="#dashboard" class="nav-item active" data-page="dashboard">
+        <i class="fas fa-house"></i><span>Dashboard</span>
+      </a>
+      <a href="#sensors" class="nav-item" data-page="sensors">
+        <i class="fas fa-seedling"></i><span>Sensors</span>
+      </a>
+      <a href="#irrigation" class="nav-item" data-page="irrigation">
+        <i class="fas fa-droplet"></i><span>Irrigation</span>
+      </a>
+      <a href="#ai" class="nav-item" data-page="ai">
+        <i class="fas fa-robot"></i><span>AI Control</span>
+      </a>
+      <a href="#analytics" class="nav-item" data-page="analytics">
+        <i class="fas fa-chart-line"></i><span>Analytics</span>
+      </a>
+      <a href="#weather" class="nav-item" data-page="weather">
+        <i class="fas fa-cloud-sun-rain"></i><span>Weather</span>
+      </a>
+      <a href="#schedule" class="nav-item" data-page="schedule">
+        <i class="fas fa-calendar-days"></i><span>Schedule</span>
+      </a>
+      <a href="#reports" class="nav-item" data-page="reports">
+        <i class="fas fa-folder-open"></i><span>Reports</span>
+      </a>
+      <a href="#settings" class="nav-item" data-page="settings">
+        <i class="fas fa-gear"></i><span>Settings</span>
+      </a>
+      <a href="#admin" class="nav-item" data-page="admin">
+        <i class="fas fa-user-shield"></i><span>Admin</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="version-text">v3.4 — Production</span>
+      <button class="logout-btn"><i class="fas fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="main-content" class="main-content">
+
+    <!-- ============ DASHBOARD PAGE ============ -->
+    <section id="page-dashboard" class="page-section active">
+
+      <!-- Stat Cards Grid -->
+      <div class="stat-grid" data-aos="fade-up">
+        <div class="stat-card glass">
+          <div class="stat-icon" style="--c:#F59E0B"><i class="fas fa-temperature-half"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-temp">--</div><div class="stat-label">Temperature</div></div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon" style="--c:#3B82F6"><i class="fas fa-droplet"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-humidity">--</div><div class="stat-label">Humidity</div></div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon" style="--c:#22C55E"><i class="fas fa-shovel"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-soil">--</div><div class="stat-label">Soil Moisture</div></div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon" style="--c:#22C55E"><i class="fas fa-faucet"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-pump">--</div><div class="stat-label">Pump Status</div></div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon" style="--c:#3B82F6"><i class="fas fa-wifi"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-wifi">--</div><div class="stat-label">WiFi</div></div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon" style="--c:#3B82F6"><i class="fas fa-satellite-dish"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-mqtt">--</div><div class="stat-label">MQTT</div></div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon" style="--c:#22C55E"><i class="fas fa-clock"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-rtc">--</div><div class="stat-label">RTC</div></div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon" style="--c:#F59E0B"><i class="fas fa-memory"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-heap">--</div><div class="stat-label">Free Memory</div></div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon" style="--c:#3B82F6"><i class="fas fa-stopwatch"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-uptime">--</div><div class="stat-label">Uptime</div></div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon" style="--c:#22C55E"><i class="fas fa-toggle-on"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-mode">--</div><div class="stat-label">Mode</div></div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon" style="--c:#F59E0B"><i class="fas fa-lightbulb"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-light">--</div><div class="stat-label">Light</div></div>
+        </div>
+        <div class="stat-card glass">
+          <div class="stat-icon" style="--c:#22C55E"><i class="fas fa-microchip"></i></div>
+          <div class="stat-info"><div class="stat-value" id="stat-esp">--</div><div class="stat-label">Device</div></div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="chart-grid" data-aos="fade-up" data-aos-delay="100">
+        <div class="chart-card glass"><div class="card-header"><h3><i class="fas fa-temperature-half"></i> Temperature 24h</h3></div><canvas id="chart-temp"></canvas></div>
+        <div class="chart-card glass"><div class="card-header"><h3><i class="fas fa-droplet"></i> Humidity 24h</h3></div><canvas id="chart-humidity"></canvas></div>
+        <div class="chart-card glass"><div class="card-header"><h3><i class="fas fa-shovel"></i> Soil Moisture</h3></div><canvas id="chart-soil"></canvas></div>
+        <div class="chart-card glass"><div class="card-header"><h3><i class="fas fa-faucet"></i> Water Usage</h3></div><canvas id="chart-water"></canvas></div>
+        <div class="chart-card glass"><div class="card-header"><h3><i class="fas fa-pump"></i> Pump Runtime</h3></div><canvas id="chart-pump"></canvas></div>
+        <div class="chart-card glass"><div class="card-header"><h3><i class="fas fa-cloud-rain"></i> Rain</h3></div><canvas id="chart-rain"></canvas></div>
+      </div>
+
+      <!-- Control Panel -->
+      <div class="control-panel glass" data-aos="fade-up">
+        <div class="card-header"><h3><i class="fas fa-sliders"></i> Control Panel</h3></div>
+        <div class="control-grid">
+          <div class="control-item">
+            <div class="control-label"><span id="pump-led" class="led"></span> Main Pump</div>
+            <label class="toggle-switch"><input type="checkbox" id="pump-toggle"><span class="toggle-slider"></span></label>
+          </div>
+          <div class="control-item">
+            <div class="control-label"><span id="zone1-led" class="led"></span> Zone 1</div>
+            <label class="toggle-switch"><input type="checkbox" id="zone1-toggle"><span class="toggle-slider"></span></label>
+          </div>
+          <div class="control-item">
+            <div class="control-label"><span id="zone2-led" class="led"></span> Zone 2</div>
+            <label class="toggle-switch"><input type="checkbox" id="zone2-toggle"><span class="toggle-slider"></span></label>
+          </div>
+          <div class="control-item">
+            <div class="control-label"><span class="led"></span> Zone 3</div>
+            <label class="toggle-switch"><input type="checkbox" id="zone3-toggle" disabled><span class="toggle-slider"></span></label>
+          </div>
+          <div class="control-item">
+            <div class="control-label"><span id="light-led" class="led"></span> Light</div>
+            <label class="toggle-switch"><input type="checkbox" id="light-toggle"><span class="toggle-slider"></span></label>
+          </div>
+          <div class="control-item mode-selector">
+            <div class="control-label">Mode</div>
+            <div class="mode-buttons">
+              <button id="mode-auto" class="mode-btn active">Auto</button>
+              <button id="mode-manual" class="mode-btn">Manual</button>
+            </div>
+          </div>
+          <div class="control-item timer-control">
+            <div class="control-label">Timer</div>
+            <div class="timer-inputs">
+              <input type="number" id="timer-duration" min="1" max="120" placeholder="Min" class="form-control timer-input">
+              <select id="timer-zone" class="form-control timer-input">
+                <option value="0">All Zones</option>
+                <option value="1">Zone 1</option>
+                <option value="2">Zone 2</option>
+              </select>
+              <button id="timer-start" class="btn btn-primary btn-sm">Start</button>
+              <button id="timer-stop" class="btn btn-secondary btn-sm">Stop</button>
+            </div>
+            <div id="timer-display" class="timer-display">Not running</div>
+          </div>
+          <div class="control-item">
+            <div class="control-label">Emergency</div>
+            <button id="emergency-stop" class="btn-emergency-stop"><i class="fas fa-hand"></i> EMERGENCY STOP</button>
+          </div>
+        </div>
+        <div class="watering-status">Watering Phase: <span id="watering-phase">Idle</span></div>
+      </div>
+    </section>
+
+    <!-- ============ SENSORS PAGE ============ -->
+    <section id="page-sensors" class="page-section">
+      <div class="page-title"><h2><i class="fas fa-seedling"></i> Sensor Data</h2></div>
+      <div class="sensor-grid" data-aos="fade-up">
+        <div class="sensor-card glass">
+          <div class="sensor-icon" style="--c:#F59E0B"><i class="fas fa-temperature-half"></i></div>
+          <div class="sensor-value" id="sensor-temp">--</div><div class="sensor-label">Temperature (DHT11)</div>
+        </div>
+        <div class="sensor-card glass">
+          <div class="sensor-icon" style="--c:#3B82F6"><i class="fas fa-droplet"></i></div>
+          <div class="sensor-value" id="sensor-humidity">--</div><div class="sensor-label">Humidity (DHT11)</div>
+        </div>
+        <div class="sensor-card glass">
+          <div class="sensor-icon" style="--c:#22C55E"><i class="fas fa-shovel"></i></div>
+          <div class="sensor-value" id="sensor-soil">--</div><div class="sensor-label">Soil Moisture (%)</div>
+        </div>
+        <div class="sensor-card glass">
+          <div class="sensor-icon" style="--c:#22C55E"><i class="fas fa-gauge"></i></div>
+          <div class="sensor-value" id="sensor-soil-raw">--</div><div class="sensor-label">Soil Raw Value (A0)</div>
+        </div>
+        <div class="sensor-card glass">
+          <div class="sensor-icon" style="--c:#EF4444"><i class="fas fa-triangle-exclamation"></i></div>
+          <div class="sensor-value" id="sensor-dht-error">--</div><div class="sensor-label">DHT11 Status</div>
+        </div>
+        <div class="sensor-card glass">
+          <div class="sensor-icon" style="--c:#F59E0B"><i class="fas fa-droplet-slash"></i></div>
+          <div class="sensor-value" id="sensor-soil-dry">--</div><div class="sensor-label">Soil Dry Flag</div>
+        </div>
+        <div class="sensor-card glass">
+          <div class="sensor-icon" style="--c:#3B82F6"><i class="fas fa-water"></i></div>
+          <div class="sensor-value" id="sensor-soil-wet">--</div><div class="sensor-label">Soil Wet Flag</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ IRRIGATION PAGE ============ -->
+    <section id="page-irrigation" class="page-section">
+      <div class="page-title"><h2><i class="fas fa-droplet"></i> Irrigation Control</h2></div>
+      <div class="irrigation-grid" data-aos="fade-up">
+        <div class="irrigation-card glass">
+          <div class="card-header"><h3><i class="fas fa-faucet"></i> Main Pump</h3></div>
+          <div class="relay-control"><span id="pump-led" class="led large"></span><label class="toggle-switch large"><input type="checkbox" id="pump-toggle"><span class="toggle-slider"></span></label></div>
+        </div>
+        <div class="irrigation-card glass">
+          <div class="card-header"><h3><i class="fas fa-map-pin"></i> Zone 1</h3></div>
+          <div class="relay-control"><span id="zone1-led" class="led large"></span><label class="toggle-switch large"><input type="checkbox" id="zone1-toggle"><span class="toggle-slider"></span></label></div>
+        </div>
+        <div class="irrigation-card glass">
+          <div class="card-header"><h3><i class="fas fa-map-pin"></i> Zone 2</h3></div>
+          <div class="relay-control"><span id="zone2-led" class="led large"></span><label class="toggle-switch large"><input type="checkbox" id="zone2-toggle"><span class="toggle-slider"></span></label></div>
+        </div>
+        <div class="irrigation-card glass">
+          <div class="card-header"><h3><i class="fas fa-map-pin"></i> Zone 3 (Future)</h3></div>
+          <div class="relay-control"><span class="led large"></span><label class="toggle-switch large"><input type="checkbox" id="zone3-toggle" disabled><span class="toggle-slider"></span></label></div>
+        </div>
+        <div class="irrigation-card glass mode-card">
+          <div class="card-header"><h3><i class="fas fa-toggle-on"></i> Mode Selection</h3></div>
+          <div class="mode-buttons large"><button id="mode-auto" class="mode-btn active">Auto</button><button id="mode-manual" class="mode-btn">Manual</button></div>
+        </div>
+        <div class="irrigation-card glass timer-card">
+          <div class="card-header"><h3><i class="fas fa-stopwatch"></i> Countdown Timer</h3></div>
+          <div class="timer-form"><input type="number" id="timer-duration" min="1" max="120" placeholder="Duration (min)" class="form-control"><select id="timer-zone" class="form-control"><option value="0">All Zones</option><option value="1">Zone 1</option><option value="2">Zone 2</option></select><button id="timer-start" class="btn btn-primary">Start</button><button id="timer-stop" class="btn btn-secondary">Stop</button></div>
+          <div id="timer-display" class="timer-display">Not running</div>
+        </div>
+        <div class="irrigation-card glass emergency-card">
+          <div class="card-header"><h3><i class="fas fa-hand"></i> Emergency Stop</h3></div>
+          <button id="emergency-stop" class="btn-emergency-stop"><i class="fas fa-hand"></i> STOP ALL SYSTEMS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AI CONTROL PAGE ============ -->
+    <section id="page-ai" class="page-section">
+      <div class="page-title"><h2><i class="fas fa-robot"></i> AI Analysis & Smart Control</h2></div>
+      <div class="ai-status-bar glass" data-aos="fade-up">
+        <span>AI Status: <strong id="ai-status">Active</strong></span>
+      </div>
+      <div class="ai-grid" data-aos="fade-up" data-aos-delay="100">
+        <div class="ai-card glass"><div id="ai-soil" class="ai-card-content"></div></div>
+        <div class="ai-card glass"><div id="ai-temp" class="ai-card-content"></div></div>
+        <div class="ai-card glass"><div id="ai-humidity" class="ai-card-content"></div></div>
+        <div class="ai-card glass"><div id="ai-weather" class="ai-card-content"></div></div>
+        <div class="ai-card glass ai-recommendation-card"><div id="ai-recommendation" class="ai-card-content"></div></div>
+        <div class="ai-card glass ai-anomaly-card"><div id="ai-anomaly" class="ai-card-content"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ ANALYTICS PAGE ============ -->
+    <section id="page-analytics" class="page-section">
+      <div class="page-title"><h2><i class="fas fa-chart-line"></i> Analytics</h2></div>
+      <div class="chart-grid" data-aos="fade-up">
+        <div class="chart-card glass"><div class="card-header"><h3><i class="fas fa-temperature-half"></i> Temperature 24h</h3></div><canvas id="chart-temp-2"></canvas></div>
+        <div class="chart-card glass"><div class="card-header"><h3><i class="fas fa-droplet"></i> Humidity 24h</h3></div><canvas id="chart-humidity-2"></canvas></div>
+        <div class="chart-card glass"><div class="card-header"><h3><i class="fas fa-shovel"></i> Soil Moisture</h3></div><canvas id="chart-soil-2"></canvas></div>
+        <div class="chart-card glass"><div class="card-header"><h3><i class="fas fa-faucet"></i> Water Usage</h3></div><canvas id="chart-water-2"></canvas></div>
+        <div class="chart-card glass"><div class="card-header"><h3><i class="fas fa-pump"></i> Pump Runtime</h3></div><canvas id="chart-pump-2"></canvas></div>
+        <div class="chart-card glass"><div class="card-header"><h3><i class="fas fa-cloud-rain"></i> Rain Data</h3></div><canvas id="chart-rain-2"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ============ WEATHER PAGE ============ -->
+    <section id="page-weather" class="page-section">
+      <div class="page-title"><h2><i class="fas fa-cloud-sun-rain"></i> Weather</h2></div>
+      <div class="weather-main glass" data-aos="fade-up">
+        <div class="weather-current">
+          <div class="weather-icon-main" id="weather-icon"><i class="fas fa-cloud-sun fa-4x"></i></div>
+          <div class="weather-temp-main" id="weather-temp">--</div>
+          <div class="weather-desc-main" id="weather-desc">--</div>
+        </div>
+        <div class="weather-details">
+          <div class="weather-detail-item"><i class="fas fa-droplet"></i><span>Humidity</span><strong id="weather-humidity">--</strong></div>
+          <div class="weather-detail-item"><i class="fas fa-gauge"></i><span>Pressure</span><strong id="weather-pressure">--</strong></div>
+          <div class="weather-detail-item"><i class="fas fa-wind"></i><span>Wind</span><strong id="weather-wind">--</strong></div>
+          <div class="weather-detail-item"><i class="fas fa-cloud-rain"></i><span>Rain (1h)</span><strong id="weather-rain">--</strong></div>
+          <div class="weather-detail-item"><i class="fas fa-umbrella"></i><span>Rain Prob.</span><strong id="weather-rain-prob">--</strong></div>
+          <div class="weather-detail-item"><i class="fas fa-clock"></i><span>Updated</span><strong id="weather-updated">--</strong></div>
+        </div>
+      </div>
+      <div class="weather-comparison glass" data-aos="fade-up">
+        <div class="card-header"><h3>DHT11 Local Readings</h3></div>
+        <div class="dht-comparison">
+          <div class="dht-item"><i class="fas fa-temperature-half"></i><span>Local Temp</span><strong id="weather-dht-temp">--</strong></div>
+          <div class="dht-item"><i class="fas fa-droplet"></i><span>Local Humidity</span><strong id="weather-dht-humidity">--</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCHEDULE PAGE ============ -->
+    <section id="page-schedule" class="page-section">
+      <div class="page-title"><h2><i class="fas fa-calendar-days"></i> Watering Schedule</h2></div>
+      <div class="glass schedule-container" data-aos="fade-up">
+        <div class="schedule-header">
+          <h3><i class="fas fa-clock"></i> Schedule List</h3>
+          <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addScheduleModal"><i class="fas fa-plus"></i> Add Schedule</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-dark schedule-table">
+            <thead><tr><th>Time</th><th>Zone</th><th>Duration</th><th>Days</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody><tr><td colspan="6" class="text-center text-muted">No schedules configured</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REPORTS PAGE ============ -->
+    <section id="page-reports" class="page-section">
+      <div class="page-title"><h2><i class="fas fa-folder-open"></i> Reports & Logs</h2></div>
+      <div class="reports-tabs glass" data-aos="fade-up">
+        <ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tab-daily">Daily</a></li><li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-weekly">Weekly</a></li><li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tab-monthly">Monthly</a></li></ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="tab-daily"><p class="text-muted p-3">Daily report — รอการเชื่อมต่อ API</p></div>
+          <div class="tab-pane fade" id="tab-weekly"><p class="text-muted p-3">Weekly report</p></div>
+          <div class="tab-pane fade" id="tab-monthly"><p class="text-muted p-3">Monthly report</p></div>
+        </div>
+      </div>
+      <div class="export-buttons glass" data-aos="fade-up">
+        <button class="btn btn-success"><i class="fas fa-file-excel"></i> Excel</button>
+        <button class="btn btn-info"><i class="fas fa-file-csv"></i> CSV</button>
+        <button class="btn btn-danger"><i class="fas fa-file-pdf"></i> PDF</button>
+      </div>
+      <div class="farm-income glass" data-aos="fade-up">
+        <div class="card-header"><h3><i class="fas fa-coins"></i> Farm Income Summary</h3></div>
+        <div class="income-grid">
+          <div class="income-item"><div class="income-label">Grade A</div><div class="income-value">-- kg</div><div class="income-price">-- ฿/kg</div></div>
+          <div class="income-item"><div class="income-label">Grade B</div><div class="income-value">-- kg</div><div class="income-price">-- ฿/kg</div></div>
+          <div class="income-item"><div class="income-label">Revenue</div><div class="income-value">-- ฿</div></div>
+          <div class="income-item"><div class="income-label">Expenses</div><div class="income-value">-- ฿</div></div>
+          <div class="income-item profit"><div class="income-label">Profit</div><div class="income-value">-- ฿</div></div>
+        </div>
+      </div>
+      <div class="logs-container glass" data-aos="fade-up">
+        <div class="card-header"><h3><i class="fas fa-list"></i> System Logs</h3></div>
+        <div class="table-responsive"><table class="table table-dark"><thead><tr><th>Timestamp</th><th>Message</th></tr></thead><tbody id="logs-table-body"><tr><td colspan="2" class="text-center text-muted">Loading...</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS PAGE ============ -->
+    <section id="page-settings" class="page-section">
+      <div class="page-title"><h2><i class="fas fa-gear"></i> Settings</h2></div>
+      <div class="settings-grid" data-aos="fade-up">
+        <div class="settings-card glass">
+          <div class="card-header"><h3><i class="fas fa-wifi"></i> WiFi Settings</h3></div>
+          <div class="settings-body"><label>Connected SSID</label><input type="text" id="settings-wifi-ssid" class="form-control" value="--" readonly><button id="btn-reset-wifi" class="btn btn-warning mt-2"><i class="fas fa-rotate"></i> Reset WiFi</button></div>
+        </div>
+        <div class="settings-card glass">
+          <div class="card-header"><h3><i class="fas fa-satellite-dish"></i> MQTT Settings</h3></div>
+          <div class="settings-body"><label>MQTT Server</label><input type="text" id="settings-mqtt-server" class="form-control" value="--" readonly><label>Topics</label><div class="mqtt-topics"><code>yat/farm/YAT-FARM-001/status</code><br><code>yat/farm/YAT-FARM-001/control</code></div></div>
+        </div>
+        <div class="settings-card glass">
+          <div class="card-header"><h3><i class="fas fa-robot"></i> Telegram Settings</h3></div>
+          <div class="settings-body"><label>Bot Token</label><input type="text" id="settings-telegram-token" class="form-control" value="--" readonly><label>Chat ID</label><input type="text" id="settings-telegram-chatid" class="form-control" value="--" readonly></div>
+        </div>
+        <div class="settings-card glass">
+          <div class="card-header"><h3><i class="fas fa-cloud-sun"></i> Weather API</h3></div>
+          <div class="settings-body"><label>API Key</label><input type="text" id="settings-weather-api" class="form-control" value="--" readonly><label>Location</label><input type="text" class="form-control" value="Bangkok, TH" readonly></div>
+        </div>
+        <div class="settings-card glass">
+          <div class="card-header"><h3><i class="fas fa-sliders"></i> Irrigation Settings</h3></div>
+          <div class="settings-body">
+            <div class="setting-row"><label>Auto Mode</label><label class="toggle-switch"><input type="checkbox" id="settings-auto"><span class="toggle-slider"></span></label></div>
+            <div class="setting-row"><label>Soil Threshold (%)</label><input type="number" id="settings-soil-threshold" class="form-control" value="35" min="0" max="100"></div>
+            <div class="setting-row"><label>Watering Duration (min)</label><input type="number" id="settings-watering-duration" class="form-control" value="10" min="1" max="120"></div>
+            <button id="btn-save-settings" class="btn btn-primary mt-3"><i class="fas fa-save"></i> Save Settings</button>
+          </div>
+        </div>
+        <div class="settings-card glass">
+          <div class="card-header"><h3><i class="fas fa-cloud-arrow-up"></i> OTA Firmware Update</h3></div>
+          <div class="settings-body"><pre id="ota-info" class="system-pre">Loading...</pre><form id="ota-upload-form"><label class="form-label">Select firmware binary</label><input type="file" id="ota-file-input" class="form-control" accept=".bin"><button type="submit" class="btn btn-primary mt-2"><i class="fas fa-upload"></i> Upload & Flash</button></form></div>
+        </div>
+        <div class="settings-card glass">
+          <div class="card-header"><h3><i class="fas fa-database"></i> Backup & Restore</h3></div>
+          <div class="settings-body"><button class="btn btn-secondary"><i class="fas fa-download"></i> Backup Config</button><button class="btn btn-info mt-2"><i class="fas fa-upload"></i> Restore Config</button></div>
+        </div>
+        <div class="settings-card glass danger-zone">
+          <div class="card-header"><h3><i class="fas fa-triangle-exclamation"></i> Danger Zone</h3></div>
+          <div class="settings-body"><button id="btn-reboot" class="btn btn-warning"><i class="fas fa-power-off"></i> Reboot ESP8266</button><button id="btn-factory-reset" class="btn btn-danger mt-2"><i class="fas fa-trash"></i> Factory Reset</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ADMIN PAGE ============ -->
+    <section id="page-admin" class="page-section">
+      <div class="page-title"><h2><i class="fas fa-user-shield"></i> Admin Panel</h2></div>
+      <div class="admin-grid" data-aos="fade-up">
+        <div class="admin-card glass">
+          <div class="card-header"><h3><i class="fas fa-users"></i> User Management</h3></div>
+          <div class="table-responsive"><table class="table table-dark"><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Status</th></tr></thead><tbody><tr><td>admin</td><td>admin@yatfarm.local</td><td><span class="badge bg-primary">Admin</span></td><td><span class="badge bg-success">Active</span></td></tr></tbody></table></div>
+        </div>
+        <div class="admin-card glass">
+          <div class="card-header"><h3><i class="fas fa-list"></i> Activity Log</h3></div>
+          <div class="table-responsive"><table class="table table-dark"><thead><tr><th>Timestamp</th><th>Message</th></tr></thead><tbody id="logs-table-body"><tr><td colspan="2" class="text-center text-muted">Loading...</td></tr></tbody></table></div>
+        </div>
+        <div class="admin-card glass">
+          <div class="card-header"><h3><i class="fas fa-server"></i> System Info</h3></div>
+          <pre id="system-info" class="system-pre">Loading...</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="footer-left"><span id="footer-version">v3.4</span></div>
+    <div class="footer-right"><span id="footer-esp-status">ESP8266: --</span> | <span id="footer-mqtt-status">MQTT: --</span> | &copy; 2026 YAT SmartFarm</div>
+  </footer>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/chart.js"></script>
+  <script src="/js/mqtt.js"></script>
+  <script src="/js/ai.js"></script>
+</body>
+</html>
